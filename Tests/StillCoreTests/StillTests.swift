@@ -135,7 +135,7 @@ final class StillTests: XCTestCase {
 
   @MainActor func testThemes() async {
     for theme in Theme.allCases {
-      let view = SceneView(theme: theme).overlay { GrainGlass() }.frame(width: 960, height: 540)
+      let view = SceneView(theme: theme).frame(width: 960, height: 540)
       guard let image = ImageRenderer(content: view).cgImage else {
         XCTFail("Missing render")
         continue

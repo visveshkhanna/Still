@@ -39,4 +39,4 @@ After deployment, open the [home page](https://still.visvesh.dev/) and [guide](h
 
 The gallery loads one silent H.264 clip at a time, pauses offscreen and starts on a still image when Reduce Motion is enabled. The Story Reel preview uses the four-second cast intro and two seconds from each story. The other clips play the complete 16-second loop.
 
-To refresh them on macOS, install FFmpeg with libx264 and run `./scripts/videos.sh` from the repository root. This renders SwiftUI scenes at 1280 × 720 and 24 fps and exports the grain texture separately. Commit the files in `apps/docs/public/videos/`. Cloudflare uses those files directly without Xcode or FFmpeg.
+To refresh them on macOS, install FFmpeg with libx264 and run `./scripts/videos.sh` from the repository root. This renders SwiftUI scenes at 1280 × 720 and 24 fps. Commit the files in `apps/docs/public/videos/`. Cloudflare uses those files directly without Xcode or FFmpeg.

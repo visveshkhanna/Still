@@ -78,7 +78,7 @@ struct Settings: View {
   var body: some View {
     VStack(spacing: 16) {
       ThemePreview(selection: prefs.scene).id(prefs.scene)
-        .frame(height: 232).overlay { GrainGlass() }.clipShape(RoundedRectangle(cornerRadius: 18))
+        .frame(height: 232).clipShape(RoundedRectangle(cornerRadius: 18))
       HStack {
         Text("Still").font(.largeTitle.bold())
         Spacer()

@@ -10,9 +10,6 @@ final class WebsiteVideoTests: XCTestCase {
     guard let folder = env["STILL_VIDEO_DIR"], let ffmpeg = env["STILL_FFMPEG"] else {
       throw XCTSkip("Run scripts/videos.sh to regenerate website clips.")
     }
-    let tile = NSBitmapImageRep(cgImage: GrainGlass.tile)
-    let grain = try XCTUnwrap(tile.representation(using: .png, properties: [:]))
-    try grain.write(to: URL(fileURLWithPath: folder).appendingPathComponent("grain.png"))
     let fps = 24
     let scenes: [(Theme, String)] = [
       (.reel, "reel"), (.drive, "drive"), (.outage, "outage"), (.alien, "alien"), (.chase, "chase"),

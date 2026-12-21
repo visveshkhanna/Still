@@ -63,7 +63,7 @@ struct Stories {
     g.translateBy(x: (size.width - 1000 * s) / 2, y: (size.height - 560 * s) * 0.78)
     g.scaleBy(x: s, y: s)
     g.clip(to: Path(CGRect(x: 0, y: 175, width: 1000, height: 385)))
-    // Push in on the action without moving the headline or glass.
+    // Push in on the action without moving the headline.
     let closeup: (Double, Double)?
     switch scene {
     case .boxing: closeup = (9.85, 2.3)

@@ -138,7 +138,7 @@ struct Shield: View {
         }.frame(width: 340).padding(30).background(
           .regularMaterial, in: RoundedRectangle(cornerRadius: 24))
       }
-    }.overlay { GrainGlass() }.environment(\.colorScheme, .dark).ignoresSafeArea()
+    }.environment(\.colorScheme, .dark).ignoresSafeArea()
   }
   func check() {
     guard Phrase.matches(input, stored: stored) else {

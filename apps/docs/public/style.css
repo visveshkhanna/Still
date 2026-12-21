@@ -67,4 +67,3 @@ pre { background:#050506; border-radius:14px; padding:22px; font-size:14px; over
 #motion { font:600 15px/1 system-ui,sans-serif; letter-spacing:-1px }
 .controls { flex-shrink:0 }
 @media(max-width:480px) { .controls span { display:none } figcaption { font-size:13px } }
-.screen:has(.ready)::after { content:""; position:absolute; inset:0; pointer-events:none; background: url("/videos/grain.png") repeat; background-size:384px; opacity:.8 }

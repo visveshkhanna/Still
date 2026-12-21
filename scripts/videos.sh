@@ -7,4 +7,4 @@ export STILL_VIDEO_DIR="$(mktemp -d)"
 trap 'rm -rf "$STILL_VIDEO_DIR"' EXIT
 swift test --filter WebsiteVideoTests
 mkdir -p apps/docs/public/videos
-cp "$STILL_VIDEO_DIR"/grain.png "$STILL_VIDEO_DIR"/*.mp4 apps/docs/public/videos/
+cp "$STILL_VIDEO_DIR"/*.mp4 apps/docs/public/videos/
