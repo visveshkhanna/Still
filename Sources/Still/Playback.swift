@@ -32,9 +32,9 @@ struct ThemeShuffle {
   private var shuffle: ThemeShuffle?
   private var timer: Task<Void, Never>?
 
-  init(selection: String) {
+  init(selection: String, startedAt: Date = Date()) {
     if let fixed = Theme(rawValue: selection) {
-      clip = Clip(theme: fixed, start: Date())
+      clip = Clip(theme: fixed, start: startedAt)
       return
     }
     var deck = ThemeShuffle()
