@@ -14,6 +14,7 @@ extension View {
 
 struct Headline: View {
   let size: CGFloat
+  var sample: Double? = nil
   @Environment(\.accessibilityReduceMotion) private var reduce
   @State private var start = Date()
 
@@ -32,8 +33,8 @@ struct Headline: View {
   }
 
   var body: some View {
-    TimelineView(.animation(minimumInterval: 1 / 30, paused: reduce)) { tick in
-      let time = reduce ? 0 : tick.date.timeIntervalSince(start)
+    TimelineView(.animation(minimumInterval: 1 / 30, paused: reduce || sample != nil)) { tick in
+      let time = sample ?? (reduce ? 0 : tick.date.timeIntervalSince(start))
       VStack(spacing: 0) {
         line(["Agents", "are", "working."], first: 0, time: time)
         line(["Please", "do", "not", "disturb."], first: 3, time: time)
@@ -47,6 +48,7 @@ struct Headline: View {
 struct SceneView: View {
   let theme: Theme
   var startedAt: Date? = nil
+  var sample: Double? = nil
 
   var body: some View {
     GeometryReader { geo in
@@ -55,10 +57,10 @@ struct SceneView: View {
       let typeSize = min(w * 0.055, h * 0.09)
       ZStack(alignment: .bottom) {
         Color.black
-        PlushStage(theme: theme, startedAt: startedAt).id(theme)
+        PlushStage(theme: theme, startedAt: startedAt, sample: sample).id(theme)
       }.frame(width: w, height: h, alignment: .bottom).clipped()
         .overlay {
-          Headline(size: typeSize)
+          Headline(size: typeSize, sample: sample)
             .font(.system(size: typeSize, weight: .semibold))
             .tracking(-0.014 * typeSize)
             .foregroundStyle(.white)
