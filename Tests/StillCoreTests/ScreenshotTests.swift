@@ -49,7 +49,10 @@ final class ScreenshotTests: XCTestCase {
     ] {
       let player = Playback(selection: theme.rawValue, startedAt: Date().addingTimeInterval(-time))
       try save(
-        Shield(playback: player, stored: Data(), puzzle: true, finish: {}).frame(
+        Shield(
+          playback: player, fingerprint: TouchIDUnlock(), allowTouchID: false, stored: Data(),
+          puzzle: true, finish: {}
+        ).frame(
           width: 1280, height: 720), name: name)
     }
     try save(Settings(prefs: Preferences(), start: {}), name: "settings")

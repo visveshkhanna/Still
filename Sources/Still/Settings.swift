@@ -63,6 +63,10 @@ final class Preferences: ObservableObject {
   @Published var puzzle = UserDefaults.standard.object(forKey: "puzzle") as? Bool ?? true {
     didSet { UserDefaults.standard.set(puzzle, forKey: "puzzle") }
   }
+  @Published var touchID = UserDefaults.standard.bool(forKey: "touchID") {
+    didSet { UserDefaults.standard.set(touchID, forKey: "touchID") }
+  }
+
   @Published var conflict = false
   let shortcut = Shortcut()
   var label: String { Shortcut.modifiers[modifier] + Shortcut.letters[letter] }
@@ -75,6 +79,7 @@ struct Settings: View {
   @State private var phrase = ""
   @State private var confirm = ""
   @State private var failed = false
+  @State private var available = false
   var body: some View {
     VStack(spacing: 16) {
       ThemePreview(selection: prefs.scene).id(prefs.scene)
@@ -108,6 +113,19 @@ struct Settings: View {
           }
         }
         if prefs.conflict { Text("Shortcut unavailable. Choose another.").foregroundStyle(.red) }
+        GridRow {
+          Text("Touch ID")
+          VStack(alignment: .leading, spacing: 3) {
+            Toggle("Allow fingerprint unlock", isOn: $prefs.touchID)
+              .disabled(!available && !prefs.touchID)
+            Text(
+              available
+                ? "Unlock asks for Touch ID first. Cancel to use your usual method."
+                : "Touch ID is unavailable. Check System Settings."
+            )
+            .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+          }
+        }
         GridRow {
           Text("Unlock")
           Toggle("Select six items in order", isOn: $prefs.puzzle).disabled(prefs.phrase.isEmpty)
@@ -149,5 +167,11 @@ struct Settings: View {
       )
       .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
     }.padding(22).frame(width: 456)
+      .onAppear { available = SystemFingerprint.available }
+      .onReceive(
+        NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)
+      ) { _ in
+        available = SystemFingerprint.available
+      }
   }
 }

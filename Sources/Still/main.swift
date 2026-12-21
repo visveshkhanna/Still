@@ -9,6 +9,7 @@ final class Cover: NSWindow {
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
   private var status: NSStatusItem!
+  private let fingerprint = TouchIDUnlock()
   private var playback: Playback?
   private var covers: [Cover] = []
   private var previous: NSRunningApplication?
@@ -37,6 +38,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     let bar = NSMenu()
     bar.addItem(withTitle: "Edit", action: nil, keyEquivalent: "").submenu = edit
     NSApp.mainMenu = bar
+    // Let the system authentication dialog appear above the opaque covers.
+    fingerprint.setPromptVisible = { [weak self] visible in
+      self?.covers.forEach { $0.level = visible ? .modalPanel : .screenSaver }
+    }
     prefs.bind()
     settings = NSWindow(
       contentViewController: NSHostingController(
@@ -82,6 +87,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
   private func showCovers() {
     guard let playback else { return }
+    fingerprint.cancel()
     let old = covers
     covers = NSScreen.screens.map { screen in
       let window = Cover(
@@ -92,7 +98,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
       ]
       window.backgroundColor = .black
       window.contentView = NSHostingView(
-        rootView: Shield(playback: playback, stored: prefs.phrase, puzzle: prefs.puzzle) {
+        rootView: Shield(
+          playback: playback, fingerprint: fingerprint, allowTouchID: prefs.touchID,
+          stored: prefs.phrase, puzzle: prefs.puzzle
+        ) {
           [weak self] in
           self?.finish()
         })
@@ -108,6 +117,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
   private func finish() {
     guard playback != nil else { return }
+    fingerprint.cancel()
     playback = nil
     if let activity { ProcessInfo.processInfo.endActivity(activity) }
     activity = nil

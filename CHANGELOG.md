@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.13.0
+
+- Added optional Touch ID on supported Macs. Click anywhere or press Return to request a scan. Cancel to use your configured phrase or number sequence.
+
 ## 0.12.0
 
 - Random now plays all 12 scenes in shuffled rounds without consecutive repeats.

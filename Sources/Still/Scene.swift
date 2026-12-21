@@ -74,6 +74,8 @@ struct SceneView: View {
 
 struct Shield: View {
   let playback: Playback
+  @ObservedObject var fingerprint: TouchIDUnlock
+  let allowTouchID: Bool
   let stored: Data
   let puzzle: Bool
   let finish: () -> Void
@@ -85,30 +87,45 @@ struct Shield: View {
   @FocusState private var typing: Bool
   var body: some View {
     ZStack {
-      PlaybackView(playback: playback).onTapGesture { open = true }
+      PlaybackView(playback: playback)
+        .contentShape(Rectangle())
+        .onTapGesture { beginUnlock() }
       if !open {
-        VStack {
-
-          Button {
-            open = true
-          } label: {
+        if !fingerprint.pending {
+          Button(action: beginUnlock) {
             Label("Unlock", systemImage: "lock.open")
               .font(.system(size: 15, weight: .medium))
               .padding(.horizontal, 21).padding(.vertical, 12)
               .foregroundStyle(.white)
               .stillGlass()
           }.buttonStyle(.plain).keyboardShortcut(.defaultAction)
+            .padding(24)
+            .frame(
+              maxWidth: .infinity, maxHeight: .infinity,
+              alignment: .topTrailing
+            )
+            .environment(\.colorScheme, .dark)
         }
-        .padding(24)
-        .frame(
-          maxWidth: .infinity, maxHeight: .infinity,
-          alignment: .topTrailing
-        )
-        .environment(\.colorScheme, .dark)
       } else {
         Color.black.opacity(0.45).onTapGesture { reset() }
         VStack(spacing: 18) {
-          if !stored.isEmpty && !verified {
+          if allowTouchID && !verified {
+            Button {
+              typing = false
+              fingerprint.start(using: SystemFingerprint(), finish: finish)
+            } label: {
+              Label(
+                fingerprint.pending ? "Waiting for Touch ID…" : "Use Touch ID",
+                systemImage: "touchid")
+            }.controlSize(.large).buttonStyle(.borderedProminent).disabled(fingerprint.pending)
+            if let message = fingerprint.message {
+              Text(message).font(.callout).multilineTextAlignment(.center)
+            }
+            Divider()
+          }
+          if fingerprint.pending {
+            Text("Cancel the Touch ID prompt to use your usual method.").font(.callout)
+          } else if !stored.isEmpty && !verified {
             Text("Enter your unlock phrase").font(.title2.bold())
             SecureField("Your Still phrase", text: $input).focused($typing)
               .onAppear { typing = true }.onSubmit { check() }
@@ -140,6 +157,14 @@ struct Shield: View {
       }
     }.environment(\.colorScheme, .dark).ignoresSafeArea()
   }
+  func beginUnlock() {
+    guard !open, !fingerprint.pending else { return }
+    open = true
+    if allowTouchID {
+      fingerprint.start(using: SystemFingerprint(), finish: finish)
+    }
+  }
+
   func check() {
     guard Phrase.matches(input, stored: stored) else {
       input = ""
@@ -150,6 +175,7 @@ struct Shield: View {
     if puzzle { verified = true } else { finish() }
   }
   func reset() {
+    fingerprint.cancel()
     open = false
     verified = false
     input = ""
