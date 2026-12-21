@@ -26,19 +26,23 @@
     </section>
     <section id="scenes" aria-label="Still scene gallery">
       <figure>
-        <img id="scene" width="1440" height="810" src="/images/reel.jpg" fetchpriority="high" alt="Five plush characters toss props beneath the do-not-disturb message.">
+        <div class="screen">
+          <img id="scene" width="1440" height="810" src="/images/reel.jpg" fetchpriority="high" alt="Five plush characters toss props beneath the do-not-disturb message.">
+          <video id="animation" muted loop playsinline preload="none" aria-labelledby="caption"></video>
+        </div>
         <figcaption><span id="caption" aria-live="polite">Story Reel</span><div class="controls">
+          <button id="motion" hidden aria-label="Play animation" aria-controls="animation">▶</button>
           <button id="prev" aria-label="Previous scene">←</button>
           <span id="position">01 / 05</span>
           <button id="next" aria-label="Next scene">→</button>
         </div></figcaption>
       </figure>
-      <div id="choices" aria-label="Select a screenshot">
-        <button aria-pressed="true" data-image="/images/reel.jpg" data-alt="Five plush characters toss props beneath the do-not-disturb message.">Story Reel</button>
-        <button aria-pressed="false" data-image="/images/drive.jpg" data-alt="Two plush friends in a mint convertible beneath a felt moon.">Midnight Drive</button>
-        <button aria-pressed="false" data-image="/images/outage.jpg" data-alt="The plush crew puts out a laptop fire.">Production Is Down</button>
-        <button aria-pressed="false" data-image="/images/alien.jpg" data-alt="A tiny saucer tries to lift a yellow plush triangle.">Alien Abduction</button>
-        <button aria-pressed="false" data-image="/images/chase.jpg" data-alt="A red convertible jumps a traffic cone while a patrol car follows.">Grand Theft Plush</button>
+      <div id="choices" aria-label="Select an animation">
+        <button aria-pressed="true" data-image="/images/reel.jpg" data-video="/videos/reel.mp4" data-alt="Five plush characters toss props beneath the do-not-disturb message.">Story Reel</button>
+        <button aria-pressed="false" data-image="/images/drive.jpg" data-video="/videos/drive.mp4" data-alt="Two plush friends in a mint convertible beneath a felt moon.">Midnight Drive</button>
+        <button aria-pressed="false" data-image="/images/outage.jpg" data-video="/videos/outage.mp4" data-alt="The plush crew puts out a laptop fire.">Production Is Down</button>
+        <button aria-pressed="false" data-image="/images/alien.jpg" data-video="/videos/alien.mp4" data-alt="A tiny saucer tries to lift a yellow plush triangle.">Alien Abduction</button>
+        <button aria-pressed="false" data-image="/images/chase.jpg" data-video="/videos/chase.mp4" data-alt="A red convertible jumps a traffic cone while a patrol car follows.">Grand Theft Plush</button>
       </div>
     </section>
     <section class="setup">

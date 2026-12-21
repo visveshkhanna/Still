@@ -11,7 +11,7 @@ for (const file of ['LICENSE', 'NOTICE']) {
 }
 for (const page of ['index.html', 'docs/index.html', '404.html']) {
   const html = await readFile('out/' + page, 'utf8');
-  for (const [, link] of html.matchAll(/(?:src|href|data-image)="(\/[^"]*)"/g)) {
+  for (const [, link] of html.matchAll(/(?:src|href|data-image|data-video)="(\/[^"]*)"/g)) {
     const path = link.split('#')[0];
     await access('out' + path + (path.endsWith('/') ? 'index.html' : ''));
   }
