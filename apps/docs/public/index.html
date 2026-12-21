@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Still — A do-not-disturb screen for macOS</title>
+  <meta name="description" content="Step away while your agents work. Still covers your Mac displays with animated plush stories and keeps the screen awake.">
+  <link rel="canonical" href="https://still.visvesh.dev/">
+  <meta property="og:title" content="Still for macOS">
+  <meta property="og:image" content="https://still.visvesh.dev/images/reel.jpg">
+  <meta property="og:description" content="A do-not-disturb screen starring five animated plushies.">
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/gallery.js" defer></script>
+</head>
+<body>
+  <header><a class="brand" href="/"><img src="/mark.svg" alt="" width="32" height="32">Still</a>
+    <nav><a href="#scenes">Scenes</a><a href="/docs/">Docs</a><a href="https://github.com/visveshkhanna/Still">GitHub ↗</a></nav>
+  </header>
+  <main>
+    <section class="intro">
+      <div class="eyebrow">Menu bar app for macOS 13+</div>
+      <h1>Step away.<br><em>Let them work.</em></h1>
+      <p>Still covers every display with animated plush stories while your agents keep running. One shortcut tells everyone you’re busy.</p>
+      <div class="actions"><a class="primary" href="/docs/#install">Build for Mac <span>→</span></a><a href="#scenes">Explore the scenes ↓</a></div>
+    </section>
+    <section id="scenes" aria-label="Still scene gallery">
+      <figure>
+        <img id="scene" width="1440" height="810" src="/images/reel.jpg" fetchpriority="high" alt="Five plush characters toss props beneath the do-not-disturb message.">
+        <figcaption><span id="caption" aria-live="polite">Story Reel</span><div class="controls">
+          <button id="prev" aria-label="Previous scene">←</button>
+          <span id="position">01 / 05</span>
+          <button id="next" aria-label="Next scene">→</button>
+        </div></figcaption>
+      </figure>
+      <div id="choices" aria-label="Select a screenshot">
+        <button aria-pressed="true" data-image="/images/reel.jpg" data-alt="Five plush characters toss props beneath the do-not-disturb message.">Story Reel</button>
+        <button aria-pressed="false" data-image="/images/drive.jpg" data-alt="Two plush friends in a mint convertible beneath a felt moon.">Midnight Drive</button>
+        <button aria-pressed="false" data-image="/images/outage.jpg" data-alt="The plush crew puts out a laptop fire.">Production Is Down</button>
+        <button aria-pressed="false" data-image="/images/alien.jpg" data-alt="A tiny saucer tries to lift a yellow plush triangle.">Alien Abduction</button>
+        <button aria-pressed="false" data-image="/images/chase.jpg" data-alt="A red convertible jumps a traffic cone while a patrol car follows.">Grand Theft Plush</button>
+      </div>
+    </section>
+    <section class="setup">
+      <div><div class="eyebrow">How it works</div>
+        <h2>One shortcut.<br>Every display.</h2>
+        <ol>
+          <li><strong>Start when you leave.</strong> Press <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>S</kbd> or choose Start in the Still menu. Change the shortcut in Settings.</li>
+          <li><strong>Pick a story or shuffle all 12.</strong> Still keeps the display awake and shows the same scene on each screen.</li>
+          <li><strong>Come back on your terms.</strong> Click Unlock and enter your phrase, complete the number sequence, or do both.</li>
+        </ol>
+        <a class="textlink" href="/docs/">Read the setup guide →</a>
+      </div>
+      <img src="/images/settings.jpg" alt="Still Settings with the theme picker, shortcut and unlock options" width="912" height="1182" loading="lazy">
+    </section>
+    <aside><strong>Leaving sensitive work unattended?</strong> Use the macOS Lock Screen. Still is a do-not-disturb sign and anyone can solve its number sequence.</aside>
+  </main>
+  <footer><span>Still by <a href="https://github.com/visveshkhanna">Visvesh Khanna</a></span>
+    <nav><a href="/docs/#credits">Credits</a><a href="https://github.com/visveshkhanna/Still">Source ↗</a></nav></footer>
+</body>
+</html>

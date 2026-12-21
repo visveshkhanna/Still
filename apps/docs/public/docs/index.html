@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Install and use Still on macOS</title>
+  <meta name="description" content="Build Still from source, choose a scene, set the keyboard shortcut and return to your Mac.">
+  <link rel="canonical" href="https://still.visvesh.dev/docs/">
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><a class="brand" href="/"><img src="/mark.svg" alt="" width="32" height="32">Still</a>
+<nav><a href="/#scenes">Scenes</a><a href="https://github.com/visveshkhanna/Still">GitHub ↗</a></nav></header>
+<main class="guide">
+  <div class="eyebrow">Still for macOS</div>
+  <h1>Getting started</h1>
+  <p>Still is a menu bar app. It covers your displays and keeps the Mac awake while your work continues. You decide when it starts and ends.</p>
+  <aside>Still can be bypassed. Use the macOS Lock Screen when you need to protect your account or files.</aside>
+  <h2 id="install">Build the app</h2>
+  <p>You’ll need Git and Xcode 26 or newer. The app runs on macOS 13 or newer. With Xcode selected as your active developer directory, run these commands in Terminal.</p>
+  <pre><code>git clone https://github.com/visveshkhanna/Still.git
+cd Still
+./build.sh
+open dist/Still.app</code></pre>
+  <p>The script builds for your Mac and signs the bundle locally. You can move <code>Still.app</code> from <code>dist</code> to Applications. Closing Settings leaves Still in the menu bar.</p>
+  <h2>Choose a scene</h2>
+  <p>Choose <strong>Random</strong> to shuffle all 12 scenes without repeats, <strong>Story Reel</strong> to cycle through ten stories in order, or a single title to repeat it. The preview updates as you choose. For still frames, enable Reduce Motion in macOS Accessibility settings.</p>
+  <img src="/images/settings.jpg" width="912" height="1182" alt="Still settings showing the scene preview, theme selection, shortcut and unlock controls">
+  <h2>Start and return</h2>
+  <p>Choose <strong>Start</strong> in Settings or the menu bar, or press <strong>Control + Option + S</strong>. The shortcut uses physical US key positions. If another app already uses it, pick a different combination in Settings.</p>
+  <p>Click <strong>Unlock</strong> on any screen. By default you select numbers 1 to 6 in order. A mistake resets the sequence. To use a phrase, enter it twice and save. Leave the sequence enabled to require both steps.</p>
+  <p>Use a unique phrase. Still stores a salted digest in local preferences. If you forget the phrase, use Force Quit to close Still, reopen Settings and select Remove.</p>
+  <h2>Sleep and active work</h2>
+  <p>Keep the lid open. Still requests that macOS prevent idle sleep until you exit the overlay. Manual sleep, managed policies and system locking can still take effect. Background tasks can continue, but tools that require keyboard or mouse focus may be interrupted.</p>
+  <h2 id="credits">Credits and source</h2>
+  <p>The plush sprites and eye movements come from OpenBot by Synthetify Labs. Read the <a href="/credits/LICENSE.txt">PolyForm Noncommercial license</a> and <a href="/credits/NOTICE.txt">notices</a>. The scene props are original generated artwork.</p>
+  <p><a href="https://github.com/visveshkhanna/Still">Browse the source</a> or <a href="https://github.com/visveshkhanna/Still/issues">report an issue</a>.</p>
+</main>
+<footer><a href="/">← Still home</a><span>Visvesh Khanna</span></footer>
+</body>
+</html>

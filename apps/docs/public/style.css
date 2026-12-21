@@ -1,0 +1,63 @@
+:root { color-scheme:dark; --bg:#101012; --muted:#b9b8c1; --ink:#fcfbff; --accent:#c5acff; --line:#343438; }
+* { box-sizing:border-box }
+body { margin:auto; max-width:1200px; padding:0 clamp(18px,5vw,76px); background:var(--bg); color:var(--ink); font:17px/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; -webkit-font-smoothing:antialiased }
+a { color:inherit; text-decoration:none }
+a:hover, button:hover { color:var(--accent) }
+:focus-visible { outline:3px solid var(--accent); outline-offset:5px }
+header,footer,nav,.brand,.actions,figcaption,.controls,#choices { display:flex; align-items:center }
+header,footer,figcaption { justify-content:space-between }
+header { min-height:84px; border-bottom:1px solid var(--line) }
+nav,.actions { gap:clamp(14px,3vw,32px); font-size:15px; font-weight:500 }
+nav,footer,p,li,aside { color:var(--muted) }
+.brand { gap:10px; font-size:25px; font-weight:720; letter-spacing:-1px }
+.intro { text-align:center; padding:clamp(48px,7vw,90px) 0 54px }
+.eyebrow { text-transform:uppercase; font:600 12px/1.5 ui-monospace,monospace; letter-spacing:1.6px; color:var(--accent) }
+h1,h2 { line-height:1.01; font-weight:660; letter-spacing:-.059em; text-wrap:balance }
+h1 { font-size:clamp(42px,8.5vw,106px); margin:20px auto 24px }
+h2 { font-size:clamp(38px,5vw,64px); margin:18px 0 30px }
+em { font-style:normal; color:var(--accent) }
+.intro p { max-width:570px; margin:0 auto 30px; font-size:clamp(17px,2vw,21px); line-height:1.5; text-wrap:balance }
+.actions,#choices { justify-content:center; flex-wrap:wrap }
+.primary { display:inline-flex; align-items:center; gap:20px; padding:12px 22px; color:#141118; background:var(--ink); border-radius:32px; font-weight:650 }
+.primary:hover { color:black; background:var(--accent) }
+.primary span { font-size:20px }
+figure { margin:0; background:#1a1a1d; border:1px solid var(--line); border-radius:24px; overflow:hidden }
+img { max-width:100%; display:block; height:auto }
+#scene { width:100%; aspect-ratio:16/9; background:#000 }
+figcaption { padding:16px 22px; font-weight:600 }
+.controls { gap:14px; font:13px ui-monospace,monospace; color:var(--muted) }
+button { cursor:pointer; font:inherit; color:inherit; background:transparent; border:none }
+.controls button { border:1px solid #47474c; width:40px; height:40px; border-radius:50%; font-size:20px }
+#choices { margin:20px 0; gap:6px; color:var(--muted) }
+#choices button { padding:8px 13px; border-radius:20px; font-size:14px }
+#choices [aria-pressed=true] { background:#312a40; color:#dfceff }
+.setup { display:grid; grid-template-columns:1fr minmax(285px,40%); gap:9%; align-items:center; margin:100px 0 72px }
+.setup img,.guide img { border-radius:18px; border:1px solid var(--line) }
+ol { padding:0; list-style:none; counter-reset:item }
+li { margin-bottom:24px; position:relative; padding-left:40px }
+li::before { counter-increment:item; content:"0" counter(item); font:14px/1.9 ui-monospace,monospace; color:var(--accent); position:absolute; left:0 }
+strong,footer a { color:var(--ink) }
+kbd { border:1px solid #555; border-radius:5px; padding:1px 5px; font:14px ui-monospace,monospace }
+aside { padding:22px 26px; border-left:3px solid var(--accent); background:#1c1b20; border-radius:0 12px 12px 0 }
+footer { margin-top:76px; padding:28px 0; border-top:1px solid var(--line); font-size:14px; flex-wrap:wrap; gap:16px }
+.guide { max-width:720px; margin:70px auto }
+.guide h1 { font-size:clamp(44px,7vw,76px) }
+.guide h2 { font-size:32px; margin:52px 0 18px; letter-spacing:-.035em }
+.guide a,.textlink { color:var(--accent); text-decoration:underline; text-underline-offset:4px }
+.guide img { width: min(100%,410px); margin:32px auto }
+pre { background:#050506; border-radius:14px; padding:22px; font-size:14px; overflow:auto; color:#e7dcff }
+@media(max-width:720px) {
+  header { min-height:70px }
+  nav,.actions { font-size:14px }
+  .brand { font-size:22px; gap:7px }
+  .brand img { width:26px }
+  .setup { display:flex; flex-direction:column; gap:42px; margin:65px 0 48px }
+  .setup img { width:min(100%,410px) }
+  .controls { gap:9px }
+  figure { border-radius:14px }
+  figcaption { padding:12px; font-size:14px; gap:10px }
+  #choices { gap:1px }
+  #choices button { padding:9px; font-size:13px }
+  .intro { padding-bottom:36px }
+}
+@media(max-width:390px) { header a[href="#scenes"] { display:none } .controls span { display:none } }
