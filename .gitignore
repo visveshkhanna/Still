@@ -1,0 +1,12 @@
+.build/
+.swiftpm/
+.DS_Store
+dist/
+node_modules/
+.wrangler/
+apps/docs/out/
+.env
+.env.*
+.dev.vars*
+*.xcuserstate
+xcuserdata/
