@@ -26,10 +26,11 @@ open dist/Still.app</code></pre>
   <p>The script builds for your Mac and signs the bundle locally. You can move <code>Still.app</code> from <code>dist</code> to Applications. Closing Settings leaves Still in the menu bar.</p>
   <h2>Choose a scene</h2>
   <p>Choose <strong>Random</strong> to shuffle all 12 scenes without repeats, <strong>Story Reel</strong> to cycle through ten stories in order, or a single title to repeat it. The preview updates as you choose. For still frames, enable Reduce Motion in macOS Accessibility settings.</p>
-  <img src="/images/settings.jpg" width="912" height="1182" alt="Still settings showing the scene preview, theme selection, shortcut and unlock controls">
+  <img src="/images/settings.jpg" width="912" height="1296" alt="Still settings showing the scene preview, theme selection, shortcut, Touch ID and unlock controls">
   <h2>Start and return</h2>
   <p>Choose <strong>Start</strong> in Settings or the menu bar, or press <strong>Control + Option + S</strong>. The shortcut uses physical US key positions. If another app already uses it, pick a different combination in Settings.</p>
-  <p>Click <strong>Unlock</strong> on any screen. By default you select numbers 1 to 6 in order. A mistake resets the sequence. To use a phrase, enter it twice and save. Leave the sequence enabled to require both steps.</p>
+  <p>Click anywhere on a covered display or press <kbd>Return</kbd> to begin unlocking. By default you select numbers 1 to 6 in order. A mistake resets the sequence. To use a phrase, enter it twice and save. Leave the sequence enabled to require both steps.</p>
+  <p>On supported Macs, enable <strong>Allow fingerprint unlock</strong> in Still Settings. The Touch ID prompt appears only when you start unlocking. A successful scan skips the phrase and sequence. Choose <strong>Cancel</strong> to use your usual phrase or sequence. This also works if Touch ID is unavailable.</p>
   <p>Use a unique phrase. Still stores a salted digest in local preferences. If you forget the phrase, use Force Quit to close Still, reopen Settings and select Remove.</p>
   <h2>Sleep and active work</h2>
   <p>Keep the lid open. Still requests that macOS prevent idle sleep until you exit the overlay. Manual sleep, managed policies and system locking can still take effect. Background tasks can continue, but tools that require keyboard or mouse focus may be interrupted.</p>

@@ -16,7 +16,7 @@
 
 ![Still’s Story Reel showing five animated plushies and the do-not-disturb message](.github/assets/reel.jpg)
 
-Still covers every connected display with a short, silent story while your background work continues. Start it from the menu bar or press **Control + Option + S**. When you return, click **Unlock** to solve a shuffled number sequence, enter a phrase, or do both.
+Still covers every connected display with a short, silent story while your background work continues. Start it from the menu bar or press **Control + Option + S**. When you return, click anywhere on the screen to solve a shuffled number sequence, enter a phrase, or do both.
 
 > **Privacy:** Still is a courtesy sign. It can be bypassed. Use the macOS Lock Screen when you need to secure your Mac.
 
@@ -42,6 +42,8 @@ You can move the app to Applications. Closing Settings leaves the menu bar item 
 **Choose a scene.** Loop one title, play Story Reel, or shuffle all 12 individual scenes with Random. Each plays once per round. The last scene of one round never starts the next. All displays share the playback clock.
 
 **Keep the lid open.** Still requests that macOS prevent idle display and system sleep while active. Manual sleep, system locks and managed policies can still apply. Work that needs keyboard or pointer focus may be interrupted.
+
+**Touch ID (optional).** Enable Allow fingerprint unlock in Settings. Click anywhere on the overlay or press Return to request a scan. Cancel to enter your Still phrase or complete the sequence. A successful scan skips both the phrase and sequence. Still uses macOS LocalAuthentication and never receives fingerprint data.
 
 **Return at any time.** Select 1 through 6 in order. A mistake resets the sequence. To add a phrase, enter it twice and save it. Disable the sequence to use the phrase alone.
 
